@@ -1,0 +1,1 @@
+This skills should be executable in CodeBuddy IDE and CLI, Python please when any scripts should be involved.

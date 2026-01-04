@@ -1,50 +1,148 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT
+===================
+Version: 0.0.0 → 1.0.0
+Change Type: MAJOR (Initial constitution creation)
+
+Modified Principles:
+- None (new constitution)
+
+Added Sections:
+- Core Principles: 5 principles defined
+- Development Workflow
+- Quality Gates
+- Governance
+
+Removed Sections:
+- None
+
+Templates Status:
+✅ .specify/templates/plan-template.md - Verified alignment
+✅ .specify/templates/spec-template.md - Verified alignment
+✅ .specify/templates/tasks-template.md - Verified alignment
+✅ .codebuddy/commands/speckit.specify.md - No agent-specific references found
+✅ .codebuddy/commands/speckit.plan.md - No agent-specific references found
+✅ .codebuddy/commands/speckit.tasks.md - No agent-specific references found
+✅ .codebuddy/commands/speckit.implement.md - No agent-specific references found
+✅ .codebuddy/commands/speckit.checklist.md - No agent-specific references found
+
+Follow-up TODOs:
+- None (all placeholders filled)
+
+Rationale:
+Initial constitution creation for SpecDrivenDev skills framework. This establishes the foundational governance for all spec-driven development processes.
+-->
+
+# SpecDrivenDev Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Specification-First Development
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Every feature MUST begin with a complete, implementation-agnostic specification before any code is written. The specification MUST capture user scenarios, functional requirements, and measurable success criteria. Implementation details (frameworks, languages, APIs) MUST be excluded from specifications to focus on WHAT and WHY, not HOW.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale**: Specifications written first prevent implementation bias, enable better design decisions, and ensure all stakeholders can review requirements without technical knowledge barriers.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. User Story Independence
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+Each user story MUST be independently implementable, testable, and deployable as a complete MVP slice. Stories MUST be prioritized (P1, P2, P3...) and should not have blocking dependencies on other user stories beyond foundational infrastructure.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: Independent stories enable incremental delivery, allow MVP validation early, and support parallel development without inter-story blocking.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Requirements Testability
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+All requirements and success criteria MUST be measurable, unambiguous, and objectively verifiable. Vague language like "fast", "user-friendly", or "efficient" MUST be replaced with specific metrics (time, percentage, count). Specifications MUST pass quality validation before proceeding to planning.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Rationale**: Testable requirements enable clear acceptance criteria, prevent implementation ambiguity, and allow objective verification of feature completion.
+
+### IV. Phase-Gated Development
+
+Development MUST follow strict phases: Specification → Planning → Tasks → Implementation. Each phase MUST complete validation gates before proceeding to the next. Constitution checks MUST occur before Phase 0 research and after Phase 1 design.
+
+**Rationale**: Phase gates prevent technical debt accumulation, ensure design decisions are validated before implementation, and catch violations early when cheaper to fix.
+
+### V. Complexity Justification
+
+Any complexity beyond the simplest working solution MUST be explicitly justified in the implementation plan. Violations of constitution principles require documented rationale showing why simpler alternatives were insufficient.
+
+**Rationale**: Complexity is the enemy of maintainability. Explicit justification prevents unnecessary abstraction and keeps designs as simple as possible while meeting requirements.
+
+## Development Workflow
+
+### Phase 1: Specification
+- Generate feature specification from user input
+- Create prioritized user stories (P1, P2, P3...)
+- Define functional requirements with acceptance scenarios
+- Establish measurable success criteria
+- Validate specification quality with checklist
+- Limit [NEEDS CLARIFICATION] markers to maximum 3 items
+
+### Phase 2: Planning
+- Complete Phase 0: Research to resolve all unknowns
+- Complete Phase 1: Design (data model, contracts, quickstart)
+- Evaluate constitution gates (ERROR if violations unjustified)
+- Generate agent context updates for new technologies
+
+### Phase 3: Task Generation
+- Break down implementation into executable tasks
+- Organize tasks by user story (not by technical layer)
+- Mark parallelizable tasks with [P]
+- Provide clear file paths for each task
+- Define Foundational phase (blocks all user stories)
+- Ensure each user story can be independently tested
+
+### Phase 4: Implementation
+- Execute tasks in dependency order
+- Respect TDD approach if tests requested (write tests first, ensure they fail, then implement)
+- Mark completed tasks in tasks.md
+- Validate against checklists if they exist
+
+## Quality Gates
+
+### Constitution Check Gates
+- **Pre-Phase 0**: Verify feature does not violate core principles
+- **Post-Phase 1**: Re-verify after design decisions are made
+- **Violations**: MUST be documented with justification or cause ERROR
+
+### Specification Quality Gates
+- No [NEEDS CLARIFICATION] markers remain (max 3 iterations to resolve)
+- All mandatory sections completed
+- Requirements are testable and unambiguous
+- Success criteria are measurable and technology-agnostic
+- Acceptance scenarios defined for all user stories
+
+### Checklist Gates (Optional)
+- If checklists exist, verify completion before implementation
+- Allow user override to proceed with incomplete checklists
+- Display completion status table (PASS/FAIL per checklist)
+
+### Implementation Validation
+- All tasks completed according to tasks.md
+- Features match original specification
+- Tests pass and meet coverage requirements
+- Technical plan followed
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Amendment Procedure
+1. Constitution changes MUST update version according to semantic versioning:
+   - MAJOR: Backward incompatible principle removals or redefinitions
+   - MINOR: New principle/section added or materially expanded guidance
+   - PATCH: Clarifications, wording, typo fixes, non-semantic refinements
+2. Changes MUST be propagated to dependent templates and commands
+3. All PRs MUST verify constitution compliance
+4. Sync Impact Report MUST document version change and affected files
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Versioning Policy
+- Initial version: 1.0.0 (this document)
+- Follow semantic versioning (MAJOR.MINOR.PATCH)
+- Last amended date MUST reflect when changes were made
+- Ratification date represents original adoption
+
+### Compliance Review
+- Constitution supersedes all other practices and guidelines
+- Every feature MUST pass constitution checks
+- Complexity violations MUST be explicitly justified
+- Use runtime guidance docs for specific implementation patterns
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-04 | **Last Amended**: 2026-01-04

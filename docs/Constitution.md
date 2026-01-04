@@ -1,0 +1,1 @@
+This is a codebuddy skills which will run in CodeBuddy IDE
